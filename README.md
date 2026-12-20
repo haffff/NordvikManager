@@ -31,10 +31,10 @@ Everything runs in the browser; players install nothing, the GM runs the Backend
 
 You don't need to install anything to join a game — only the GM running the session does.
 
-- **Joining a game (Player):** open [nordvikmanager.pl/client](https://nordvikmanager.pl/client) in your browser. It always serves the newest released frontend build and connects you to whichever GM's session you've been invited to.
-- **Running a game (GM):** GMs install and run the Backend application locally (see [Installation](#installation) below), then access it through `localhost` in their browser to create and manage the session — players then join remotely through `nordvikmanager.pl/client` without installing anything themselves.
-- **Quick start guide:** [nordvikmanager.pl/quickstart](https://nordvikmanager.pl/quickstart) — walks GMs through installing the app and setting up their first session.
-- **User guide:** [nordvikmanager.pl/user-guide](https://nordvikmanager.pl/user-guide) — full documentation for Players and GMs.
+- **Joining a game (Player):** open [nordvikmanager.xyz/client](https://nordvikmanager.xyz/client) in your browser. It always serves the newest released frontend build and connects you to whichever GM's session you've been invited to.
+- **Running a game (GM):** GMs install and run the Backend application locally (see [Installation](#installation) below), then access it through `localhost` in their browser to create and manage the session — players then join remotely through `nordvikmanager.xyz/client` without installing anything themselves.
+- **Quick start guide:** [nordvikmanager.xyz/quickstart](https://nordvikmanager.xyz/quickstart) — walks GMs through installing the app and setting up their first session.
+- **User guide:** [nordvikmanager.xyz/user-guide](https://nordvikmanager.xyz/user-guide) — full documentation for Players and GMs.
 
 ## Installation
 
@@ -46,8 +46,8 @@ Feel free to download release [here](https://github.com/haffff/NordvikManager/re
 
 More technical details on how the application is put together — useful if you're self-hosting, contributing, or building an addon.
 
-- **Documentation:** [nordvikmanager.pl/documentation](https://nordvikmanager.pl/documentation)
-- **Addon development guide:** [nordvikmanager.pl/addon-guide](https://nordvikmanager.pl/addon-guide)
+- **Documentation:** [nordvikmanager.xyz/documentation](https://nordvikmanager.xyz/documentation)
+- **Addon development guide:** [nordvikmanager.xyz/addon-guide](https://nordvikmanager.xyz/addon-guide)
 
 ## Architecture
 
