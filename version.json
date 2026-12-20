@@ -13,7 +13,10 @@
         "Player Management shows players' user names and nicknames instead of ids.",
         "Addons panel: the addons that come with the server are listed under Browse with a Built in badge.",
         "Traffic recording: the debug console's Traffic tab lets the GM record how much data the game sends, by kind and player, and export it. It is off until started and records names and sizes only, never contents.",
-        "For server owners: Central's TURN credentials are now limited per user and given only for a game the caller is in. Once all GM servers are on 0.0.5, set TURN_REQUIRE_SESSION=true to refuse requests that don't name a game.",
+        "New address: NordvikManager is now at nordvikmanager.xyz. GM servers use it from this version on; if you set CentralServerUrl yourself in appsettings.json, change it to https://nordvikmanager.xyz.",
+        "Email confirmation: an email you add to your account counts once you open the link mailed to it, and only then can it reset your password. When you change it, the old one stays in use until the new one is confirmed. Emails saved before keep working; your account page offers to confirm them.",
+        "Game limits: an account can have 20 games and create 10 a day, and a cover image can have up to 2 MB. Games you already have stay. A server can also ask GMs to confirm their email, or to have registered with an invite, before they create games; the game says so when that's needed. Joining games is never affected.",
+        "For server owners: Central's TURN credentials are now limited per user and given only for a game the caller is in. Once all GM servers are on 0.0.5, set TURN_REQUIRE_SESSION=true to refuse requests that don't name a game. Central can let only trusted accounts create games and use TURN for them (REQUIRE_TRUSTED_GM=true): a confirmed email, an invite, or your approval in the admin panel, where you can also block an account from hosting. MAX_GAMES_PER_ACCOUNT and MAX_NEW_GAMES_PER_DAY change the game limits.",
         "For addon authors: Set Property, Set Properties and Delete Property now fail with the reason when the game refuses the change, instead of carrying on silently."
     ],
     "VersionHistory": [
@@ -33,7 +36,10 @@
                 "Player Management shows players' user names and nicknames instead of ids.",
                 "Addons panel: the addons that come with the server are listed under Browse with a Built in badge.",
                 "Traffic recording: the debug console's Traffic tab lets the GM record how much data the game sends, by kind and player, and export it. It is off until started and records names and sizes only, never contents.",
-                "For server owners: Central's TURN credentials are now limited per user and given only for a game the caller is in. Once all GM servers are on 0.0.5, set TURN_REQUIRE_SESSION=true to refuse requests that don't name a game.",
+                "New address: NordvikManager is now at nordvikmanager.xyz. GM servers use it from this version on; if you set CentralServerUrl yourself in appsettings.json, change it to https://nordvikmanager.xyz.",
+                "Email confirmation: an email you add to your account counts once you open the link mailed to it, and only then can it reset your password. When you change it, the old one stays in use until the new one is confirmed. Emails saved before keep working; your account page offers to confirm them.",
+                "Game limits: an account can have 20 games and create 10 a day, and a cover image can have up to 2 MB. Games you already have stay. A server can also ask GMs to confirm their email, or to have registered with an invite, before they create games; the game says so when that's needed. Joining games is never affected.",
+                "For server owners: Central's TURN credentials are now limited per user and given only for a game the caller is in. Once all GM servers are on 0.0.5, set TURN_REQUIRE_SESSION=true to refuse requests that don't name a game. Central can let only trusted accounts create games and use TURN for them (REQUIRE_TRUSTED_GM=true): a confirmed email, an invite, or your approval in the admin panel, where you can also block an account from hosting. MAX_GAMES_PER_ACCOUNT and MAX_NEW_GAMES_PER_DAY change the game limits.",
                 "For addon authors: Set Property, Set Properties and Delete Property now fail with the reason when the game refuses the change, instead of carrying on silently."
             ]
         },
