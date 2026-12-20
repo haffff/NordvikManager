@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Installs dependencies for every repo listed in repos.json, invoked via `pnpm run install-all`.
 // Detects the right install command per repo (pnpm/npm/dotnet) instead of hardcoding it,
-// so newly added repos in repos.json just work without touching this file.
+// so newly added repos in repos.json just work without touching this file. A repo's "packages"
+// are folders inside it with dependencies of their own (Central's docs-site, which its tests need).
 import { execSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
@@ -27,14 +28,18 @@ for (const repo of repos) {
         continue;
     }
 
-    const command = installCommandFor(full);
-    if (!command) {
-        console.log(`- ${repo.name}: nothing to install, skipping.`);
-        continue;
-    }
+    for (const folder of ['.', ...(repo.packages ?? [])]) {
+        const dir = path.join(full, folder);
+        const name = folder === '.' ? repo.name : `${repo.name}/${folder}`;
+        const command = existsSync(dir) ? installCommandFor(dir) : null;
+        if (!command) {
+            console.log(`- ${name}: nothing to install, skipping.`);
+            continue;
+        }
 
-    console.log(`Installing ${repo.name} (${command}) ...`);
-    execSync(command, { cwd: full, stdio: 'inherit' });
+        console.log(`Installing ${name} (${command}) ...`);
+        execSync(command, { cwd: dir, stdio: 'inherit' });
+    }
 }
 
 console.log('Done.');

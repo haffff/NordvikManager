@@ -156,6 +156,19 @@ jobs:
         with:
           name: front-build
           path: backend/NordvikManager/wwwroot
+      - name: Setup .NET 10
+        if: steps.check.outputs.skip == 'false'
+        id: dotnet
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      # The runner image has a newer SDK, which dotnet picks without a global.json. Pin the one
+      # just installed, as the host build does, so releases are built with the SDK the tests use.
+      - name: Use the .NET 10 SDK
+        if: steps.check.outputs.skip == 'false'
+        run: |
+          dotnet new globaljson --sdk-version "${{ steps.dotnet.outputs.dotnet-version }}" --force
+          dotnet --version
       # Only the server project (the solution would add the test projects). With a RID the csproj
       # makes one self-contained single-file executable: the folder is NordvikManager(.exe),
       # appsettings.json, README.txt, wwwroot/ and BuiltInAddons/. The version from version.json

@@ -8,9 +8,9 @@ on:
   workflow_dispatch:
     inputs:
       frontend_ref:
-        description: 'Frontend branch, tag or commit to build'
+        description: 'Frontend branch, tag or commit to build (main is the released one)'
         required: true
-        default: 'development'
+        default: 'main'
         type: string
 
 jobs:
