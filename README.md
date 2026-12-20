@@ -1,61 +1,79 @@
 # NordvikManager
 
-This is main repository of Nordvik Manager.
+NordvikManager is an open source virtual tabletop for playing role-playing games with friends over the internet. It works with any game system and is made to be extended and restyled.
 
-**Warning**
-**This application is currently in an alpha state and may contain bugs or incomplete features. Use it at your own risk.**
+**[Website](https://nordvikmanager.xyz)** · **[Quick start](https://nordvikmanager.xyz/quickstart)** · **[User guide](https://nordvikmanager.xyz/user-guide)** · **[Download](https://github.com/haffff/NordvikManager/releases/latest)**
 
-## Overview
+> [!WARNING]
+> NordvikManager is in alpha. Expect bugs and unfinished features, and back up your games.
 
-Nordvik Manager is an open source Virtual Table Top software that is aiming to include all most necessary features required for playing over internet with friends. We are focusing to make this application easy to extend and modify.
+## Getting started
+
+### Players
+
+You don't install anything. Open the link your GM sends you, or go to [nordvikmanager.xyz/client](https://nordvikmanager.xyz/client), log in and join the game.
+
+### Game Masters
+
+1. Download the zip for your system (Windows or Linux) from [Releases](https://github.com/haffff/NordvikManager/releases/latest) and unzip it into a folder you'll keep: your games are saved there.
+2. Run `NordvikManager.exe` (on Linux: `./NordvikManager`). Your browser opens [localhost:8213](http://localhost:8213).
+3. Log in or register, create a game and invite your players.
+
+The zip has everything it needs, and the server can update itself when a new version is out. The [quick start](https://nordvikmanager.xyz/quickstart) walks you through the first session.
+
+**Just trying it out?** [Host a game in your browser](https://nordvikmanager.xyz/client/host/), with nothing to install. The game runs while the tab is open and is kept only in that browser, so use the local server for regular play ([comparison](https://nordvikmanager.xyz/user-guide/getting-started-gm/browser-version)).
+
+**Can't connect?** See [Connection problems](https://nordvikmanager.xyz/user-guide/getting-started-player/connection-problems). A VPN or privacy extension that blocks WebRTC is a common cause.
 
 ## Features
 
-Everything runs in the browser; players install nothing, the GM runs the Backend on their own machine.
+**At the table**
+- **Battle maps:** several maps per game, an adjustable grid, drawing and measuring tools, undo, and layers that can be hidden or visible only to the GM.
+- **Tokens:** bars, status icons and quick editing. Design your own in the [token editor](https://nordvikmanager.xyz/client/tokens/).
+- **Turn order:** one per map, with initiative, rounds and hidden entries. Players can end their own turn.
+- **Cards:** character sheets, items, notes and handouts, made from templates.
+- **Chat and dice:** rolls show every die, and chat commands do the rest.
+- **Music and sound:** playlists and soundboards in sync for everyone. Each player sets their own volume.
 
-- **Dockable workspace** — every tool is a panel you can dock, float and arrange; layouts can be saved and shared.
-- **Battle maps** — several maps per game, a grid you can resize and recolour on the map (drawn fast even on big maps), measuring tools, and custom layers above or below the tokens. A layer can be **GM only** (players don't see it, the GM sees it faded) or **hidden** (nobody sees it until it's shown).
-- **Tokens** — from cards or card-less, with bars, status icons and a quick-edit panel. Bars and other parts can be shown, hidden or made GM-only per map or per token.
-- **Turn order** — one per map: tokens and free entries, initiative and sorting, rounds, hidden entries, and players can end their own turn.
-- **Cards and templates** — character sheets, items, notes and anything else as cards made from addon templates (sandboxed HTML/JS), with per-player permissions. The built-in **Basics** addon adds a rich-text Note and a generic token.
-- **Chat** with dice rolls and chat commands.
-- **Music and sound** — playlists and soundboards played to everyone in sync. The GM sets the volume per playlist, soundboard and sound file; each player sets their own volume for music, sound effects and notifications. Music fades in and out.
-- **Resources** — upload files, or link files on the GM's disk without copying them; players' browsers keep an offline cache.
-- **Actions** — automate the game with hooks (e.g. "Turn Changed") and steps (play music, move tokens, update cards, run sandboxed scripts…), without writing an addon.
-- **Addons and themes** — install game-system addons and themes; restyle a game with your own CSS (one accent colour for every highlight).
-- **Permissions** — per player and per item (maps, layers, tokens, cards…).
+**For the GM**
+- **Dockable workspace:** arrange panels as you like, save layouts and give each player their own.
+- **Actions:** automate the game with hooks and steps, such as playing music when the map changes, without writing an addon.
+- **Materials:** upload files, or link files and folders on your disk without copying them.
+- **Permissions:** per player, for maps, layers, tokens, cards and more.
+- **AI, if you want it:** off by default. Ask an assistant with `/ai`, or connect an app such as Claude, VS Code Copilot or Cursor. An AI has only the rights of the player it acts for. Needs the local server.
+
+**Everywhere**
+- **Phones and tablets:** a mobile layout with a touch-friendly map.
+- **Addons and themes:** installed from inside the app. You can also restyle a game with your own CSS.
+
+## Addons
+
+Install these in a game from the **Addons** panel:
+
+| Addon | What it adds |
+|---|---|
+| [5E Edition](https://nordvikmanager.xyz/addons?addon=dnd5e) | Character, monster and item cards for fifth edition, with SRD 5.1 and 5.2 content |
+| [Roll20 Compatibility Layer](https://nordvikmanager.xyz/addons?addon=roll20compat) | Community Roll20 character sheets as cards |
+| [Trilium](https://nordvikmanager.xyz/addons?addon=trilium), [Obsidian](https://nordvikmanager.xyz/addons?addon=obsidian) | Your notes inside the game, to share with players (local server only) |
+| [PDF Viewer](https://nordvikmanager.xyz/addons?addon=pdf) | Read, annotate and present PDFs together |
+| [Poll](https://nordvikmanager.xyz/addons?addon=poll) | Votes at the table |
+| [Fifth Edition](https://nordvikmanager.xyz/addons?addon=fiftheditiontheme), [Imperium Maledictum](https://nordvikmanager.xyz/addons?addon=imperiummaledictumtheme) | Themes |
+
+The [addons page](https://nordvikmanager.xyz/addons) has the full list, with readmes. To make your own, see the [addon guide](https://nordvikmanager.xyz/addon-guide).
 
 ---
 
-# For Players
+# For developers
 
-You don't need to install anything to join a game — only the GM running the session does.
-
-- **Joining a game (Player):** open [nordvikmanager.xyz/client](https://nordvikmanager.xyz/client) in your browser. It always serves the newest released frontend build and connects you to whichever GM's session you've been invited to.
-- **Running a game (GM):** GMs install and run the Backend application locally (see [Installation](#installation) below), then access it through `localhost` in their browser to create and manage the session — players then join remotely through `nordvikmanager.xyz/client` without installing anything themselves.
-- **Quick start guide:** [nordvikmanager.xyz/quickstart](https://nordvikmanager.xyz/quickstart) — walks GMs through installing the app and setting up their first session.
-- **User guide:** [nordvikmanager.xyz/user-guide](https://nordvikmanager.xyz/user-guide) — full documentation for Players and GMs.
-
-## Installation
-
-Feel free to download release [here](https://github.com/haffff/NordvikManager/releases)
-
----
-
-# For GMs / Developers
-
-More technical details on how the application is put together — useful if you're self-hosting, contributing, or building an addon.
-
-- **Documentation:** [nordvikmanager.xyz/documentation](https://nordvikmanager.xyz/documentation)
-- **Addon development guide:** [nordvikmanager.xyz/addon-guide](https://nordvikmanager.xyz/addon-guide)
+This repository holds the releases, the release workflows, and the scripts that set up the whole project. The application itself is in the repositories below. More technical detail is in the [documentation](https://nordvikmanager.xyz/documentation).
 
 ## Architecture
 
-Nordvik Manager is split across three repositories that talk to each other over WebRTC (game data) and Socket.IO (signaling only):
+NordvikManager has three parts. Game data goes over WebRTC; Socket.IO only sets the connection up:
 
 - **[Frontend](https://github.com/haffff/NordvikManagerFrontEnd)** — React SPA (Vite). One codebase serves both the GM and Player roles.
-- **[Backend](https://github.com/haffff/NordvikManager-Backend)** ("GM Local Server") — .NET 10, Clean Architecture + CQRS. Runs on the GM's own machine and owns the actual game state (SQLite by default, MySQL optional). It never listens for inbound connections directly from players — see below.
-- **[Central](https://github.com/haffff/NordvikManager-Central)** — Node.js/Express server, hosted centrally. Handles account auth (JWT) and relays WebRTC signaling between browsers and the GM's Backend. It never sees game data — it's a pure relay plus a session/user registry (SQLite).
+- **[Backend](https://github.com/haffff/NordvikManager-Backend)** ("GM Local Server") — .NET 10, Clean Architecture + CQRS. Runs on the GM's own machine and owns the actual game state (SQLite by default, MySQL optional). Players never connect to it directly from the internet: it connects out to Central, and WebRTC does the rest. It can also run in a browser tab.
+- **[Central](https://github.com/haffff/NordvikManager-Central)** — Node.js/Express server, hosted centrally. Handles accounts (JWT) and the list of games (name, description, cover image), and relays WebRTC signaling between browsers and the GM's Backend. What happens in a game never passes through it. Stored in SQLite.
 
 ```mermaid
 flowchart LR
@@ -81,7 +99,7 @@ flowchart LR
     FE == "4. RTCPeerConnection data channel\n(REST-over-WebRTC + live game events)" ==> Backend
 ```
 
-Once the data channel is open, all in-game traffic (REST calls, token moves, chat, map switches) flows directly peer-to-peer between the browser and the GM's Backend — Central is only involved in steps 1-3:
+Once the data channel is open, all in-game traffic (REST calls, token moves, chat, map switches) flows peer-to-peer between the browser and the GM's Backend. Central is only involved in steps 1-3. Where a network blocks direct connections, a TURN server can relay the traffic, which stays encrypted:
 
 ```mermaid
 sequenceDiagram
@@ -106,7 +124,7 @@ sequenceDiagram
 
 ## Development setup
 
-This repo is a workspace manager for the whole stack — it doesn't contain application code itself, just `repos.json`/`NordvikManager-Addons/addons.json` manifests and scripts (in `scripts/`) to clone, install, and run every component together.
+You need Node.js with pnpm, and the .NET 10 SDK. The scripts in `scripts/` clone, install and run every part together, using the lists in `repos.json` and `NordvikManager-Addons/addons.json`.
 
 ```bash
 pnpm install
@@ -119,9 +137,9 @@ pnpm run dev            # runs Central, Backend, and the Frontend (both GM and P
 
 `pnpm run dev` is the fastest way to get the full stack running locally — it's `concurrently` wired to `pnpm --dir NordvikManager-Central run dev`, `pnpm --dir NordvikManagerFrontEnd run start_player`, `pnpm --dir NordvikManagerFrontEnd run start_gm`, and `dotnet run --project NordvikManager-Backend/NordvikManager` — see `package.json` for the exact command. Each sub-repo's own README covers running it standalone (useful when you only need to iterate on one component).
 
-### Browser-hosted GM (experimental)
+### Browser-hosted GM
 
-The Backend can also run in a browser tab (WebAssembly) instead of on the GM's PC. To try it locally:
+The Backend can also run in a browser tab (WebAssembly) instead of on the GM's PC. To run that version locally:
 
 ```bash
 pnpm run dev:wasm       # builds the wasm host, serves it on http://localhost:8098, and starts Central, the player client
@@ -135,16 +153,11 @@ Options: `--backend <dir>` (the Backend checkout to build from, default `Nordvik
 
 Copyright (C) 2025-2026 haffff. NordvikManager is licensed under the [GNU Affero General Public License v3](LICENSE) (`AGPL-3.0-only`), with an additional attribution term: see [NOTICE](NOTICE).
 
-## See also
+## Repositories
 
-[Nordvik Manager Frontend Repository](https://github.com/haffff/NordvikManagerFrontEnd)
-
-[Nordvik Manager Backend Repository](https://github.com/haffff/NordvikManager-Backend)
-
-[Nordvik Manager Central Repository](https://github.com/haffff/NordvikManager-Central)
-
-[Addons repository](https://github.com/haffff/NordvikManager-Addons)
-
-My addons:
-
-[DND 5e repository (W.I.P.)](https://github.com/haffff/NordvikManager-5E)
+- [Frontend](https://github.com/haffff/NordvikManagerFrontEnd)
+- [Backend](https://github.com/haffff/NordvikManager-Backend)
+- [Central](https://github.com/haffff/NordvikManager-Central)
+- [Addons](https://github.com/haffff/NordvikManager-Addons)
+- [Themes](https://github.com/haffff/NordvikManager-Themes)
+- [react-dockable-expanded](https://github.com/haffff/react-dockable-expanded) (the dockable panels)
